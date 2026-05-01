@@ -54,3 +54,18 @@ public class sonar_demo {
         }
     }
 }
+
+import java.io.*;
+
+public class FileHandler {
+    public void readFile(String path) throws IOException {
+        // BUG: Resource leak. FileInputStream is never closed.
+        // SonarCloud will suggest using try-with-resources.
+        FileInputStream fis = new FileInputStream(path);
+        int data = fis.read();
+        while(data != -1) {
+            System.out.print((char) data);
+            data = fis.read();
+        }
+    }
+}
